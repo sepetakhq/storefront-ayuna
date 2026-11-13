@@ -7,7 +7,8 @@ const config = { brand: { nav: [], heroImages: [], heroStats: [], sections: {} }
 vi.mock('@sepetakhq/storefront-kit/config/ConfigProvider', () => ({ useConfig: () => config }));
 
 const home = { data: { sections: [] }, isPending: false, isError: false };
-vi.mock('@sepetakhq/storefront-kit/hooks/queries', () => ({ useHome: () => home }));
+const rentals = { data: { book_url: '', items: [] } };
+vi.mock('@sepetakhq/storefront-kit/hooks/queries', () => ({ useHome: () => home, useRentals: () => rentals }));
 
 const cart = { items: [], add: vi.fn(), setQty: vi.fn(), remove: vi.fn() };
 vi.mock('@sepetakhq/storefront-kit/cart/CartProvider', () => ({ useCart: () => cart }));
@@ -17,9 +18,10 @@ const HomeRoute = (await import('./HomeRoute.jsx')).default;
 
 afterEach(cleanup);
 
-function setup(sections, brand = {}) {
+function setup(sections, brand = {}, rentalItems = []) {
   config.brand = { nav: [], heroImages: [], heroStats: [], sections: {}, ...brand };
   home.data = { sections };
+  rentals.data = { book_url: 'https://order.test/sewa', items: rentalItems };
   return render(
     <QueryClientProvider client={new QueryClient()}>
       <MemoryRouter>
@@ -159,5 +161,28 @@ describe('HomeRoute', () => {
   it('does not repeat a headline the shop set equal to the title', () => {
     setup([{ id: 'c', type: 'campaign', campaign: { title: 'Promo Gajian', headline: 'Promo Gajian', products: PRODUCTS } }]);
     expect(screen.getAllByText('Promo Gajian')).toHaveLength(1);
+  });
+});
+
+describe('Disewakan on home', () => {
+  const KAMERA = { name: 'Kamera', image: '', from_price: 350000, from_label: '12 jam', book_url: 'https://order.test/sewa/kamera' };
+  const GRID = { id: 'g', type: 'grid', grid: { title: 'Terlaris', products: PRODUCTS } };
+  const STORY = { id: 's', type: 'story', story: { title: 'Cerita kami di sini', text: 'Teks' } };
+
+  it('sits after the products and before the closing story', () => {
+    const { container } = setup([GRID, STORY], {}, [KAMERA]);
+    const headings = [...container.querySelectorAll('h2')].map((h) => h.textContent);
+    expect(headings).toEqual(['Terlaris', 'Disewakan', 'Cerita kami di sini']);
+  });
+
+  it('is not an empty home when the shop only rents', () => {
+    setup([], {}, [KAMERA]);
+    expect(screen.getByRole('heading', { name: 'Disewakan' })).toBeTruthy();
+    expect(screen.queryByText('Toko sedang disiapkan')).toBeNull();
+  });
+
+  it('draws nothing extra with nothing to rent', () => {
+    const { container } = setup([GRID], {}, []);
+    expect(container.querySelector('#disewakan')).toBeNull();
   });
 });

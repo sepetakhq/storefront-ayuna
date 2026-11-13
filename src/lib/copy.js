@@ -184,6 +184,8 @@ export const DEFAULT_LABELS = {
   footer_contact_heading: 'Kontak',
   footer_payment_heading: 'Pembayaran',
   footer_shipping_heading: 'Pengiriman',
+  rentals_title: 'Disewakan',
+  rental_button: 'Pilih tanggal sewa',
 };
 
 /**

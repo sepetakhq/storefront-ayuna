@@ -5,6 +5,7 @@ import { useConfig } from '@sepetakhq/storefront-kit/config/ConfigProvider';
 import { useCart } from '@sepetakhq/storefront-kit/cart/CartProvider';
 
 import { BrandMark } from './BrandMark.jsx';
+import { useRentalsLink } from './Rentals.jsx';
 
 const WORDMARK = { primary: '#1B1530', accent: '#E0336F', size: 24 };
 
@@ -17,6 +18,7 @@ const WORDMARK = { primary: '#1B1530', accent: '#E0336F', size: 24 };
 export default function Header() {
   const { brand } = useConfig();
   const { count } = useCart();
+  const rentals = useRentalsLink();
   const [open, setOpen] = useState(false);
   const { pathname, search } = useLocation();
   const headerRef = useRef(null);
@@ -65,6 +67,11 @@ export default function Header() {
               {n.label}
             </NavLink>
           ))}
+          {rentals && (
+            <Link to={rentals.to} title={rentals.label} className="ay-nav-cap">
+              {rentals.label}
+            </Link>
+          )}
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
@@ -102,6 +109,12 @@ export default function Header() {
               {n.label}
             </NavLink>
           ))}
+          {/* Same path as home, so the close-on-navigate effect does not see it. */}
+          {rentals && (
+            <Link to={rentals.to} onClick={() => setOpen(false)}>
+              {rentals.label}
+            </Link>
+          )}
           {!hasTrack && <NavLink to="/lacak">Lacak pesanan</NavLink>}
         </div>
       )}
