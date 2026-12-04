@@ -68,9 +68,9 @@ export default function Header() {
             </NavLink>
           ))}
           {rentals && (
-            <Link to={rentals.to} title={rentals.label} className="ay-nav-cap">
+            <NavLink to={rentals.to} title={rentals.label} className="ay-nav-cap">
               {rentals.label}
-            </Link>
+            </NavLink>
           )}
         </nav>
 
@@ -110,9 +110,9 @@ export default function Header() {
             </NavLink>
           ))}
           {rentals && (
-            <Link to={rentals.to} onClick={() => setOpen(false)}>
+            <NavLink to={rentals.to} onClick={() => setOpen(false)}>
               {rentals.label}
-            </Link>
+            </NavLink>
           )}
           {!hasTrack && <NavLink to="/lacak">Lacak pesanan</NavLink>}
         </div>
