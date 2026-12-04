@@ -32,6 +32,7 @@
   --sp-muted: var(--ay-muted);
   --sp-line: var(--ay-line-2);
   --sp-paper: var(--ay-surface);
+  --sp-page: var(--ay-surface);
   --sp-soft: var(--ay-soft);
   --sp-danger: var(--ay-error);
   --sp-radius: 12px;
