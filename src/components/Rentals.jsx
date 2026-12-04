@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 import { useConfig } from '@sepetakhq/storefront-kit/config/ConfigProvider';
 import { useRentals } from '@sepetakhq/storefront-kit/hooks/queries';
@@ -13,8 +14,7 @@ export const RENTALS_ID = 'disewakan';
 
 /**
  * What the shop rents out. Not product cards: nothing here goes in the cart.
- * Each button leaves for the booking page on the order app's host, so it is a
- * plain link. No items (bookings off, nothing to rent, an older API) means no
+ * Each button opens the booking page, /sewa on this site. No items (bookings off, nothing to rent, an older API) means no
  * section at all.
  */
 export function RentalsSection() {
@@ -62,9 +62,9 @@ export function RentalsSection() {
               </div>
               {/* Pinned to the card's foot so a row's buttons line up. */}
               <div style={{ marginTop: 'auto', padding: '0 4px 4px' }}>
-                <a href={item.book_url} className="ay-btn ay-btn-primary" style={{ width: '100%', minHeight: 44, padding: '0 12px', fontSize: 14, borderRadius: 10 }}>
+                <BookLink href={item.book_url} className="ay-btn ay-btn-primary" style={{ width: '100%', minHeight: 44, padding: '0 12px', fontSize: 14, borderRadius: 10 }}>
                   {button}
-                </a>
+                </BookLink>
               </div>
             </article>
           ))}
@@ -74,10 +74,15 @@ export function RentalsSection() {
   );
 }
 
-/** The menu's way to the section, labelled like it; only while it has items. */
+/** The menu's way to the booking page, labelled like it; only while it has items. */
 export function useRentalsLink() {
   const { brand } = useConfig();
   const { data } = useRentals();
   if (!data?.items?.length) return null;
-  return { to: { pathname: '/', hash: RENTALS_ID }, label: sectionText(brand.sections, 'rentals_title') };
+  return { to: '/sewa', label: sectionText(brand.sections, 'rentals_title') };
+}
+
+/** The server sends `/sewa?p=…`; an absolute address (an older API) leaves the site. */
+export function BookLink({ href, ...rest }) {
+  return href?.startsWith('/') ? <Link to={href} {...rest} /> : <a href={href} {...rest} />;
 }

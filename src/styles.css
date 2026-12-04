@@ -23,6 +23,21 @@
   --ay-max: 1240px;
 }
 
+/* The kit's booking screen on /sewa paints with these. The accent is the
+   hover pink: the lighter one under white text is 4.3:1. */
+:root {
+  --sp-accent: var(--ay-pink-dark);
+  --sp-on-accent: #FFFFFF;
+  --sp-ink: var(--ay-ink);
+  --sp-muted: var(--ay-muted);
+  --sp-line: var(--ay-line-2);
+  --sp-paper: var(--ay-surface);
+  --sp-soft: var(--ay-soft);
+  --sp-danger: var(--ay-error);
+  --sp-radius: 12px;
+  --sp-z: 20;
+}
+
 html, body {
   margin: 0;
   padding: 0;

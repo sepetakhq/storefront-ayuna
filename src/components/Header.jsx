@@ -109,7 +109,6 @@ export default function Header() {
               {n.label}
             </NavLink>
           ))}
-          {/* Same path as home, so the close-on-navigate effect does not see it. */}
           {rentals && (
             <Link to={rentals.to} onClick={() => setOpen(false)}>
               {rentals.label}
