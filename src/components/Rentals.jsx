@@ -23,6 +23,8 @@ export function RentalsSection() {
   const ref = useRef(null);
   const items = data?.items ?? [];
   const hasItems = items.length > 0;
+  // The cards are a few of them; the booking page lists the rest.
+  const more = typeof data?.total === 'number' && data.total > items.length;
 
   // A cold load of /#disewakan arrives before this section exists, so the
   // browser's own jump finds nothing. Router navigations are ScrollRestoration's.
@@ -39,6 +41,14 @@ export function RentalsSection() {
       <div className="ay-inner">
         <div className="ay-head">
           <h2 className="ay-h2">{sectionText(brand.sections, 'rentals_title')}</h2>
+          {more && (
+            <BookLink href={data.book_url} className="ay-see-all">
+              <span>{sectionText(brand.sections, 'rentals_see_all')}</span>
+              <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </BookLink>
+          )}
         </div>
         <div className="ay-grid">
           {items.map((item) => (

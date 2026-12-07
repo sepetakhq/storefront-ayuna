@@ -186,6 +186,7 @@ export const DEFAULT_LABELS = {
   footer_shipping_heading: 'Pengiriman',
   rentals_title: 'Disewakan',
   rental_button: 'Pilih tanggal sewa',
+  rentals_see_all: 'Lihat semua',
 };
 
 /**
